@@ -1,0 +1,15 @@
+admin controls:
+change number of shared trades (k)
+change tournments name
+change tournment start
+remove users
+add dummy users with dummy orders to the current tournment
+
+
+make the dummy users be loaded from a pickle when session starts and save to that pickle when clicking the buttons update capital, update pnl
+
+
+quando inicio a sessao tem de fazer load do pickle para ter os users e as trades
+fazer funcao de load desses dicionarios do st.session
+fazer load no inicio da sessao com os users e os trades dicionarios. os outros ficam como esta no init
+add dropdown to define number of trades to show
