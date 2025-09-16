@@ -27,34 +27,29 @@ def render_profile():
     st.markdown("---")
     
     # Invested Capital Configuration
-    with st.expander("🔄 Update"):
-        col1, col2 = st.columns([2, 1])
-        with col1:
-            new_capital = st.number_input(
-                "",
-                min_value=0.0,
-                value=user_data.get('invested_capital', 0.0),
-                step=1.0
-            )
-        with col2:
-            st.write("")  # Add some vertical space
-            if st.button("💰 Update Invested Capital", use_container_width=True):
-                st.session_state.users[username]['invested_capital'] = new_capital
-                st.success(f"Invested capital updated to ${new_capital:,.2f}")
-                st.rerun()
-        
-        # Manual Profit Update
-        col1, col2 = st.columns([2, 1])
-        with col1:
-            st.info(f"Last updated: {user_data['last_update'].strftime('%Y-%m-%d %H:%M:%S')}")
-        with col2:
-            if st.button("🏅 Update Leaderboard", use_container_width=True):
-                new_profit = update_user_profit(username)
-                invested_capital = user_data.get('invested_capital', 0.0)
-                new_roi = (new_profit / invested_capital) * 100 if invested_capital > 0 else 0
-                st.success(f"ROI updated to {new_roi:+.2f}%")
-                st.rerun()
-    
+    # Capital Input & Update
+    new_capital = st.number_input(
+        "💰 Invested Capital",
+        min_value=0.0,
+        value=user_data.get('invested_capital', 0.0),
+        step=1.0
+    )
+
+    if st.button("Update Capital", use_container_width=True):
+        st.session_state.users[username]['invested_capital'] = new_capital
+        st.success(f"Capital updated to ${new_capital:,.2f}")
+        st.rerun()
+
+    # Profit Update
+    st.info(f"Last updated: {user_data['last_update'].strftime('%Y-%m-%d %H:%M:%S')}")
+
+    if st.button("🏅 Update Leaderboard", use_container_width=True):
+        new_profit = update_user_profit(username)
+        invested_capital = user_data.get('invested_capital', 0.0)
+        new_roi = (new_profit / invested_capital) * 100 if invested_capital > 0 else 0
+        st.success(f"ROI updated to {new_roi:+.2f}%")
+        st.rerun()
+
     # Binance API Configuration
     with st.expander("⚙️ Binance API Settings", expanded=False):
         st.info("Connect your Binance Futures account to sync trades automatically")
